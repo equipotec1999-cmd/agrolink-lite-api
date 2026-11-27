@@ -162,7 +162,7 @@ class ListingTest extends ApiTestCase
         }
 
         $this->getJson('/api/listings?per_page=2')->assertOk()
-            ->assertJsonCount(2, 'data')->assertJsonPath('meta.last_page', 2);
+            ->assertJsonCount(2, 'data')->assertJsonMissingPath('meta.total');
         $this->getJson('/api/listings?per_page=9999')->assertOk()->assertJsonPath('meta.per_page', 50);
         $this->getJson('/api/listings')->assertOk()->assertJsonPath('meta.per_page', 20);
     }
