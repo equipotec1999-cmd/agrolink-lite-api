@@ -10,6 +10,7 @@ use App\Http\Resources\ListingMediaResource;
 use App\Http\Resources\ListingResource;
 use App\Models\Listing;
 use App\Models\ListingMedia;
+use App\Models\User;
 use App\Services\ListingService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -42,7 +43,11 @@ class ListingController extends Controller
                     DB::raw('ST_X(ubicacion_aproximada::geometry) as approx_lng'),
                 ]),
             ])
-            ->where('estatus', 'publicada');
+            ->where('estatus', 'publicada')
+            // Vendedores sancionados o eliminados no aparecen en el feed.
+            ->whereNotExists(fn ($q) => $q->selectRaw('1')->from('usuarios as u')
+                ->whereColumn('u.id', 'publicaciones.usuario_id')
+                ->where(fn ($w) => $w->whereNotNull('u.eliminado_en')->orWhere('u.suspendido_hasta', '>', now())));
 
         if ($request->filled('product_type_id')) {
             $query->where('tipo_producto_id', $request->integer('product_type_id'));
@@ -62,7 +67,9 @@ class ListingController extends Controller
 
         // simplePaginate: no hace el COUNT(*) de todo el resultado en cada página (caro con
         // búsqueda de texto). La app solo usa `data` y `links.next`, nunca el total.
-        $listings = $query->orderByDesc('publicado_en')->orderByDesc('id')->simplePaginate(20);
+        // `per_page` lo pide la app (hasta 50); sin él, 20. Tope para que nadie pida todo de golpe.
+        $perPage = min(max($request->integer('per_page', 20), 1), 50);
+        $listings = $query->orderByDesc('publicado_en')->orderByDesc('id')->simplePaginate($perPage);
 
         return ListingResource::collection($listings);
     }
@@ -107,9 +114,25 @@ class ListingController extends Controller
         return (new ListingResource($listing))->response()->setStatusCode(201);
     }
 
-    public function show(Listing $listing)
+    /**
+     * Quién hace la petición en una ruta PÚBLICA (no pasa por `auth:sanctum`, y el guard por defecto
+     * es `web`, así que `$request->user()` llegaba vacío): el dueño y los moderadores recibían 404 al
+     * abrir una publicación aún no pública. Un token a medias (2FA pendiente) cuenta como visitante.
+     */
+    private function sessionUser(Request $request): ?User
     {
-        $u = request()->user();
+        $user = $request->user('sanctum');
+        $token = $user?->currentAccessToken();
+        if ($token && method_exists($token, 'can') && ! $token->can('*')) {
+            return null;
+        }
+
+        return $user;
+    }
+
+    public function show(Request $request, Listing $listing)
+    {
+        $u = $this->sessionUser($request);
         $puedeVerOcultas = $u && ($u->can('moderate listings') || $u->can('moderate documents'));
         abort_unless($listing->estatus === 'publicada' || $u?->id === $listing->usuario_id || $puedeVerOcultas, 404);
 
