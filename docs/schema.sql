@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict Kiki4jzkELDYYfUvJeVWcViZaqFpC9avB66ewNNy414neuQpLatDrRyrMCdArY9
+\restrict 3NB2sLsLoHQataY9FpFHzwrJSImHNKBl0eFE86CJ4ZcEr1Rzn5AiPhjuagc2pIt
 
 -- Dumped from database version 16.4 (Debian 16.4-1.pgdg110+2)
 -- Dumped by pg_dump version 18.7 (Ubuntu 18.7-1.pgdg26.04+5)
@@ -3822,5 +3822,5 @@ ALTER TABLE ONLY public.vendedores_seguidos
 -- PostgreSQL database dump complete
 --
 
-\unrestrict Kiki4jzkELDYYfUvJeVWcViZaqFpC9avB66ewNNy414neuQpLatDrRyrMCdArY9
+\unrestrict 3NB2sLsLoHQataY9FpFHzwrJSImHNKBl0eFE86CJ4ZcEr1Rzn5AiPhjuagc2pIt
 
