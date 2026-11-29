@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict 3NB2sLsLoHQataY9FpFHzwrJSImHNKBl0eFE86CJ4ZcEr1Rzn5AiPhjuagc2pIt
+\restrict ZiBRht6TcMWoc1wNOfFRf2g0C9hQax5f8SfrwmGkvGmTVGeeywBSetO9UdtMtK6
 
 -- Dumped from database version 16.4 (Debian 16.4-1.pgdg110+2)
 -- Dumped by pg_dump version 18.7 (Ubuntu 18.7-1.pgdg26.04+5)
@@ -799,10 +799,12 @@ CREATE TABLE public.hecho_reportes (
 CREATE TABLE public.invitaciones_moderador (
     id bigint NOT NULL,
     usuario_id bigint NOT NULL,
-    codigo_hash character varying(255) NOT NULL,
+    codigo_hash character varying(255),
     intentos smallint DEFAULT '0'::smallint NOT NULL,
-    expira_en timestamp(0) without time zone NOT NULL,
-    creado_en timestamp(0) without time zone
+    expira_en timestamp(0) without time zone,
+    creado_en timestamp(0) without time zone,
+    invitado_en timestamp(0) without time zone,
+    invitacion_expira_en timestamp(0) without time zone
 );
 
 
@@ -3822,5 +3824,5 @@ ALTER TABLE ONLY public.vendedores_seguidos
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 3NB2sLsLoHQataY9FpFHzwrJSImHNKBl0eFE86CJ4ZcEr1Rzn5AiPhjuagc2pIt
+\unrestrict ZiBRht6TcMWoc1wNOfFRf2g0C9hQax5f8SfrwmGkvGmTVGeeywBSetO9UdtMtK6
 
