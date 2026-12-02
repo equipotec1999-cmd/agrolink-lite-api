@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict ZiBRht6TcMWoc1wNOfFRf2g0C9hQax5f8SfrwmGkvGmTVGeeywBSetO9UdtMtK6
+\restrict aw0hoMlVon9QWuaSu0BgJFwrlJJ9ztx4Ur4lE7aBoL11dUp6l3RIP9dHcXf9da8
 
 -- Dumped from database version 16.4 (Debian 16.4-1.pgdg110+2)
 -- Dumped by pg_dump version 18.7 (Ubuntu 18.7-1.pgdg26.04+5)
@@ -332,7 +332,9 @@ CREATE TABLE public.conversaciones (
     vendedor_id bigint NOT NULL,
     ultimo_mensaje_en timestamp(0) without time zone,
     creado_en timestamp(0) without time zone,
-    actualizado_en timestamp(0) without time zone
+    actualizado_en timestamp(0) without time zone,
+    borrada_comprador_en timestamp(0) without time zone,
+    borrada_vendedor_en timestamp(0) without time zone
 );
 
 
@@ -3824,5 +3826,5 @@ ALTER TABLE ONLY public.vendedores_seguidos
 -- PostgreSQL database dump complete
 --
 
-\unrestrict ZiBRht6TcMWoc1wNOfFRf2g0C9hQax5f8SfrwmGkvGmTVGeeywBSetO9UdtMtK6
+\unrestrict aw0hoMlVon9QWuaSu0BgJFwrlJJ9ztx4Ur4lE7aBoL11dUp6l3RIP9dHcXf9da8
 
